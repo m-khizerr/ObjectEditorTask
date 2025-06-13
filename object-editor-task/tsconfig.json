@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "preserve",
+    "baseUrl": "./",
+    "types": ["vite/client"]
+  },
+  "include": ["src", "tests/setup.ts", "tests/utils/mathHelpers.grid.test.ts", "tests/utils/mathHelpers.matrix.test.ts", "tests/utils/mathHelpers.rotation.test.ts", "tests/utils/mathHelpers.utility.test.ts", "tests/components/app.transform.test.ts"]
+}

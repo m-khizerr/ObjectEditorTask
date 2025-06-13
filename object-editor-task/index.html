@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>3D Object Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html, body, #app {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: linear-gradient(135deg, #000000, #1a1a1a);
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+
+      canvas {
+        display: block;
+      }
+
+      #toolbar {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #00ff00;
+        box-shadow: 0 4px 12px rgba(0, 255, 0, 0.3);
+        min-width: 180px;
+      }
+
+      #toolbar button {
+        margin: 5px 0;
+        padding: 10px 16px;
+        font-weight: bold;
+        cursor: pointer;
+        background-color: #00cc00;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 255, 0, 0.3);
+        width: 100%;
+        font-size: 12px;
+      }
+
+      #toolbar button:hover {
+        background-color: #00ff00;
+      }
+
+      #toolbar button.save-load {
+        background-color: #0066cc;
+        box-shadow: 0 2px 5px rgba(0, 102, 204, 0.3);
+      }
+
+      #toolbar button.save-load:hover {
+        background-color: #0088ff;
+      }
+
+      #toolbar hr {
+        border: none;
+        border-top: 1px solid #333;
+        margin: 10px 0;
+      }
+
+      #controls {
+        display: none;
+        position: fixed;
+        bottom: 0px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #00ff00;
+        box-shadow: 0 4px 12px rgba(0, 255, 0, 0.3);
+        color: white;
+      }
+
+      #controls label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      #controls input[type="color"],
+      #controls input[type="number"] {
+        margin-left: 10px;
+        padding: 4px;
+        border: 1px solid #444;
+        border-radius: 4px;
+        background: #111;
+        color: white;
+      }
+
+      #controls input[type="color"] {
+        padding: 0;
+        height: 28px;
+        width: 50px;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="toolbar">
+      <button data-shape="cube">Add Cube</button>
+      <button data-shape="sphere">Add Sphere</button>
+      <button data-shape="cone">Add Cone</button>
+      <hr>
+      <button id="saveToFile" class="save-load">Save to File</button>
+      <button id="saveToClipboard" class="save-load">Copy to Clipboard</button>
+      <button id="loadFromFile" class="save-load">Load from File</button>
+      <button id="loadFromClipboard" class="save-load">Paste from Clipboard</button>
+    </div>
+
+    <div id="controls">
+      <label>
+        Color:
+        <input type="color" id="colorPicker" value="#ff0000" />
+      </label>
+      <label>
+        Width:
+        <input type="number" id="widthInput" value="1" step="0.1" min="0.1" />
+      </label>
+      <label>
+        Height:
+        <input type="number" id="heightInput" value="1" step="0.1" min="0.1" />
+      </label>
+      <label>
+        Depth:
+        <input type="number" id="depthInput" value="1" step="0.1" min="0.1" />
+      </label>
+      <label>
+        X:
+        <input type="number" id="xInput" value="0" step="0.1" />
+      </label>
+      <label>
+        Y:
+        <input type="number" id="yInput" value="0" step="0.1" />
+      </label>
+      <label>
+        Z:
+        <input type="number" id="zInput" value="0" step="0.1" />
+      </label>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
